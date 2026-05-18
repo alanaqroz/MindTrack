@@ -438,6 +438,123 @@ body {
   margin-top: 2px;
 }
 
+/* ─── Subject tabs ─── */
+.subject-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 5px;
+  box-shadow: var(--shadow);
+  width: fit-content;
+}
+
+.subject-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 9px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+
+.subject-tab:hover {
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+
+.subject-tab.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tab-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.subject-tab.active .tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Notes ─── */
+.note-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  background: var(--bg-card);
+  transition: border-color 0.18s;
+  line-height: 1.6;
+}
+
+.input-textarea:focus {
+  border-color: var(--accent);
+}
+
+.input-textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--accent-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-content {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.note-date {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
 .task-add-form {
   display: flex;
   gap: 10px;
