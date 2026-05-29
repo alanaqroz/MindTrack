@@ -41,11 +41,11 @@ export const taskAPI = {
   getAll: () =>
     fetch(`${BASE}/tasks`).then((r) => r.json()),
 
-  create: (title, subjectId, priority = 'MEDIA') =>
+  create: (title, subjectId, priority = 'MEDIA', dueDate = null) =>
     fetch(`${BASE}/tasks`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, priority, subject: { id: subjectId } }),
+      body: JSON.stringify({ title, priority, dueDate, subject: { id: subjectId } }),
     }).then((r) => r.json()),
 
   complete: (id) =>

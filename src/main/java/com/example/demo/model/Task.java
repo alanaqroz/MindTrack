@@ -1,6 +1,7 @@
 package com.example.demo.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 public class Task {
@@ -19,6 +20,8 @@ public class Task {
 
     @Enumerated(EnumType.STRING)
     private Priority priority = Priority.MEDIA;
+
+    private LocalDate dueDate;
 
     @ManyToOne
     @JoinColumn(name = "subject_id")
@@ -58,6 +61,14 @@ public class Task {
 
     public void setPriority(Priority priority) {
         this.priority = priority;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
     public void setSubject(Subject subject) {
