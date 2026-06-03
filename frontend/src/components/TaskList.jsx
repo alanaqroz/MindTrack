@@ -7,6 +7,15 @@ const PRIORITY_OPTIONS = [
   { value: 'BAIXA', label: 'Baixa' },
 ]
 
+const PRIORITY_ORDER = { ALTA: 0, MEDIA: 1, BAIXA: 2 }
+
+function sortTasks(tasks) {
+  return [...tasks].sort((a, b) => {
+    if (a.completed !== b.completed) return a.completed ? 1 : -1
+    return (PRIORITY_ORDER[a.priority] ?? 1) - (PRIORITY_ORDER[b.priority] ?? 1)
+  })
+}
+
 const priorityStyle = {
   ALTA:  { background: '#FFE0E0', color: '#C0392B', label: 'Alta' },
   MEDIA: { background: '#FFF4CC', color: '#B07D00', label: 'Média' },
@@ -53,7 +62,7 @@ export default function TaskList({ subject, onBack }) {
 
   const loadTasks = () => {
     taskAPI.getAll().then((all) => {
-      setTasks(all.filter((t) => t.subject?.id === subject.id))
+      setTasks(sortTasks(all.filter((t) => t.subject?.id === subject.id)))
       setLoadingTasks(false)
     })
   }

@@ -372,11 +372,111 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .subject-name {
   font-size: 15px;
   font-weight: 600;
+  color: var(--text-primary);
+}
+
+.subject-edit-input {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.btn-subject-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+
+.btn-subject-view:hover {
+  opacity: 0.75;
+}
+
+/* ─── Urgent tasks section ─── */
+.urgent-section {
+  margin-bottom: 22px;
+}
+
+.urgent-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.urgent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.urgent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity 0.18s;
+  border-left: 4px solid;
+}
+
+.urgent-item:hover {
+  opacity: 0.85;
+}
+
+.urgent-red {
+  background: #FFF5F5;
+  border-left-color: #E74C3C;
+}
+
+.urgent-yellow {
+  background: #FFFBF0;
+  border-left-color: #F39C12;
+}
+
+.urgent-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.urgent-task-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.urgent-subject {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.urgent-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.06);
   color: var(--text-primary);
 }
 
